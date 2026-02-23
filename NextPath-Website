@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVida Global - NextPath Program</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2d5a3d;
+            --secondary-green: #4a7c59;
+            --accent-gold: #c9a227;
+            --warm-cream: #f5f1e8;
+            --terracotta: #b85450;
+            --deep-brown: #3d2914;
+            --paper-texture: #faf8f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--paper-texture);
+            color: var(--deep-brown);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(45, 90, 61, 0.1);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+            background: linear-gradient(to bottom, rgba(245,241,232,0.95), transparent);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: var(--terracotta);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-brown);
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--warm-cream);
+            overflow: hidden;
+            padding: 100px 20px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.15;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 C60 20, 80 30, 100 50 C80 70, 60 80, 50 100 C40 80, 20 70, 0 50 C20 30, 40 20, 50 0' fill='none' stroke='%232d5a3d' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero-text h1::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 20px;
+            width: 4px;
+            height: 60px;
+            background: var(--accent-gold);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--terracotta);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: var(--deep-brown);
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 90, 61, 0.3);
+        }
+
+        .btn-secondary {
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mountain-illustration {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .mountain-svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .float-item {
+            position: absolute;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            font-weight: 600;
+            color: var(--primary-green);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-item:nth-child(1) { top: 10%; left: -10%; animation-delay: 0s; }
+        .float-item:nth-child(2) { top: 30%; right: -5%; animation-delay: 2s; }
+        .float-item:nth-child(3) { bottom: 20%; left: 0%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(201, 162, 39, 0.2);
+            color: var(--terracotta);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--deep-brown);
+            opacity: 0.8;
+        }
+
+        /* Four Pillars Section */
+        .pillars {
+            background: linear-gradient(135deg, var(--warm-cream) 0%, #fff 100%);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pillar-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: var(--warm-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .pillar-card h3 {
+            font-size: 24px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .pillar-card p {
+            color: var(--deep-brown);
+            opacity: 0.8;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--primary-green);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: var(--accent-gold);
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* Programs Section */
+        .programs {
+            background: var(--paper-texture);
+        }
+
+        .programs-timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .programs-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-gold), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        .program-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .program-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .program-content {
+            width: 45%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .program-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--accent-gold);
+        }
+
+        .program-item:nth-child(odd) .program-content::after {
+            right: -60px;
+            transform: translateY(-50%);
+        }
+
+        .program-item:nth-child(even) .program-content::after {
+            left: -60px;
+            transform: translateY(-50%);
+        }
+
+        .program-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--warm-cream);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .program-content h3 {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .program-content p {
+            color: var(--deep-brown);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .program-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            background: rgba(45, 90, 61, 0.1);
+            color: var(--primary-green);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--deep-brown) 0%, var(--primary-green) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item span {
+            font-size: 24px;
+        }
+
+        .newsletter {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter h3 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            padding: 15px 35px;
+            background: var(--accent-gold);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #b8941f;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            color: rgba(255,255,255,0.6);
+            padding: 40px 50px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1::before {
+                display: none;
+            }
+
+            .pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .programs-timeline::before {
+                left: 30px;
+            }
+
+            .program-item,
+            .program-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 80px;
+            }
+
+            .program-content {
+                width: 100%;
+            }
+
+            .program-content::after {
+                left: -50px !important;
+                right: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Vietnamese Text Visibility */
+        .vi {
+            display: none;
+        }
+
+        body.vietnamese .en {
+            display: none;
+        }
+
+        body.vietnamese .vi {
+            display: inline;
+        }
+
+        body.vietnamese .vi-block {
+            display: block;
+        }
+
+        body.vietnamese .en-block {
+            display: none;
+        }
+
+        .vi-block {
+            display: none;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" onclick="setLanguage('vi')">Tiếng Việt</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Mountain with Path -->
+                    <defs>
+                        <linearGradient id="mtnGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#2d5a3d"/>
+                            <stop offset="100%" style="stop-color:#4a7c59"/>
+                        </linearGradient>
+                        <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#c9a227"/>
+                            <stop offset="100%" style="stop-color:#b85450"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Mountain Base -->
+                    <polygon points="10,90 50,10 90,90" fill="url(#mtnGrad)" opacity="0.9"/>
+                    <!-- Rice Terraces Pattern -->
+                    <path d="M20,80 Q35,75 50,80 Q65,85 80,80" fill="none" stroke="#3d2914" stroke-width="2" opacity="0.3"/>
+                    <path d="M25,70 Q40,65 50,70 Q60,75 75,70" fill="none" stroke="#3d2914" stroke-width="2" opacity="0.3"/>
+                    <path d="M30,60 Q42,55 50,60 Q58,65 70,60" fill="none" stroke="#3d2914" stroke-width="2" opacity="0.3"/>
+                    <!-- Winding Path -->
+                    <path d="M50,10 Q45,30 55,40 Q45,50 52,60 Q48,70 55,80 Q50,90 50,95" 
+                          fill="none" stroke="url(#pathGrad)" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Sun/Star at Peak -->
+                    <circle cx="50" cy="10" r="8" fill="#b85450"/>
+                    <polygon points="50,2 52,8 58,8 53,12 55,18 50,14 45,18 47,12 42,8 48,8" fill="#c9a227"/>
+                </svg>
+            </div>
+            <div>
+                <div class="logo-text">EcoVida Global</div>
+                <div class="logo-sub">NextPath Program</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about" class="en">About</a><a href="#about" class="vi">Giới Thiệu</a></li>
+            <li><a href="#pillars" class="en">Programs</a><a href="#pillars" class="vi">Chương Trình</a></li>
+            <li><a href="#education" class="en">Education</a><a href="#education" class="vi">Giáo Dục</a></li>
+            <li><a href="#contact" class="en">Contact</a><a href="#contact" class="vi">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span class="en">Realizing the Potential of Every Individual</span>
+                    <span class="vi">Hiện Thực Hóa Tiềm Năng Mỗi Cá Nhân</span>
+                </h1>
+                <p class="hero-subtitle">
+                    <span class="en">Building Sustainable Communities</span>
+                    <span class="vi">Xây Dựng Cộng Đồng Bền Vững</span>
+                </p>
+                <p class="hero-description en">
+                    EcoVida Global delivers cost-effective, locally-customized, and leading-edge appropriate technology solutions that fulfill the basic human needs of food, education, healthcare, and shelter through the NextPath Program.
+                </p>
+                <p class="hero-description vi">
+                    EcoVida Global cung cấp các giải pháp công nghệ hiệu quả về chi phí, được tùy chỉnh theo địa phương và tiên tiến, đáp ứng các nhu cầu cơ bản của con người về thực phẩm, giáo dục, chăm sóc sức khỏe và nhà ở thông qua Chương Trình NextPath.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#pillars" class="btn btn-primary en">Explore Programs</a>
+                    <a href="#pillars" class="btn btn-primary vi">Khám Phá Chương Trình</a>
+                    <a href="#contact" class="btn btn-secondary en">Partner With Us</a>
+                    <a href="#contact" class="btn btn-secondary vi">Hợp Tác Cùng Chúng Tôi</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="mountain-illustration">
+                    <svg class="mountain-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="heroMtn" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#2d5a3d"/>
+                                <stop offset="50%" style="stop-color:#4a7c59"/>
+                                <stop offset="100%" style="stop-color:#5d8f6a"/>
+                            </linearGradient>
+                            <pattern id="terracePattern" x="0" y="0" width="40" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M0,10 Q20,5 40,10" fill="none" stroke="#3d2914" stroke-width="1" opacity="0.2"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Background Mountains -->
+                        <polygon points="50,350 150,100 250,350" fill="#7a9b8a" opacity="0.4"/>
+                        <polygon points="200,350 300,120 400,350" fill="#6b8c7a" opacity="0.5"/>
+
+                        <!-- Main Mountain -->
+                        <polygon points="20,380 200,40 380,380" fill="url(#heroMtn)"/>
+                        <polygon points="20,380 200,40 380,380" fill="url(#terracePattern)"/>
+
+                        <!-- Rice Terraces -->
+                        <path d="M60,340 Q130,320 200,340 Q270,360 340,340" fill="none" stroke="#c9a227" stroke-width="3" opacity="0.6"/>
+                        <path d="M80,300 Q140,280 200,300 Q260,320 320,300" fill="none" stroke="#c9a227" stroke-width="3" opacity="0.6"/>
+                        <path d="M100,260 Q150,240 200,260 Q250,280 300,260" fill="none" stroke="#c9a227" stroke-width="3" opacity="0.6"/>
+                        <path d="M120,220 Q160,200 200,220 Q240,240 280,220" fill="none" stroke="#c9a227" stroke-width="3" opacity="0.6"/>
+                        <path d="M140,180 Q170,160 200,180 Q230,200 260,180" fill="none" stroke="#c9a227" stroke-width="3" opacity="0.6"/>
+
+                        <!-- Winding Path -->
+                        <path d="M200,40 Q190,80 210,120 Q180,160 220,200 Q190,240 230,280 Q200,320 220,360 Q210,380 200,400" 
+                              fill="none" stroke="#f5f1e8" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M200,40 Q190,80 210,120 Q180,160 220,200 Q190,240 230,280 Q200,320 220,360 Q210,380 200,400" 
+                              fill="none" stroke="#c9a227" stroke-width="4" stroke-linecap="round" stroke-dasharray="10,5"/>
+
+                        <!-- Sun at Peak -->
+                        <circle cx="200" cy="40" r="25" fill="#b85450" opacity="0.9"/>
+                        <polygon points="200,15 205,30 220,30 208,40 213,55 200,45 187,55 192,40 180,30 195,30" fill="#c9a227"/>
+
+                        <!-- Clouds -->
+                        <ellipse cx="80" cy="80" rx="30" ry="15" fill="white" opacity="0.6"/>
+                        <ellipse cx="320" cy="120" rx="40" ry="20" fill="white" opacity="0.6"/>
+                        <ellipse cx="100" cy="200" rx="25" ry="12" fill="white" opacity="0.4"/>
+                    </svg>
+                </div>
+                <div class="floating-elements">
+                    <div class="float-item en">Healthcare</div>
+                    <div class="float-item vi">Y Tế</div>
+                    <div class="float-item en">Education</div>
+                    <div class="float-item vi">Giáo Dục</div>
+                    <div class="float-item en">Housing</div>
+                    <div class="float-item vi">Nhà Ở</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Four Pillars Section -->
+    <section class="pillars" id="pillars">
+        <div class="section-header">
+            <span class="section-tag en">The NextPath Program</span>
+            <span class="section-tag vi">Chương Trình NextPath</span>
+            <h2 class="section-title">
+                <span class="en">Four Pillars of Community Development</span>
+                <span class="vi">Bốn Trụ Cột Phát Triển Cộng Đồng</span>
+            </h2>
+            <p class="section-subtitle en">
+                An integrated approach to sustainable community transformation
+            </p>
+            <p class="section-subtitle vi">
+                Phương pháp tiếp cận tích hợp để chuyển đổi cộng đồng bền vững
+            </p>
+        </div>
+
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon">🏥</div>
+                <h3 class="en">HealthConnect</h3>
+                <h3 class="vi">Kết Nối Sức Khỏe</h3>
+                <p class="en">Preventative well-care integrating nutrition counseling, health monitoring, and remote technologies including machine learning to manage outcomes with patient participation.</p>
+                <p class="vi">Chăm sóc phòng ngừa tích hợp tư vấn dinh dưỡng, theo dõi sức khỏe và công nghệ từ xa bao gồm học máy để quản lý kết quả với sự tham gia của bệnh nhân.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon">🎓</div>
+                <h3 class="en">SkillBoost</h3>
+                <h3 class="vi">Nâng Cao Kỹ Năng</h3>
+                <p class="en">Vocational training and interactive learning experiences allowing students to progress according to their interest, capability, and motivation for targeted job opportunities.</p>
+                <p class="vi">Đào tạo nghề và trải nghiệm học tập tương tác cho phép học sinh tiến bộ theo sở thích, năng lực và động lực để tạo cơ hội việc làm cụ thể.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon">🏠</div>
+                <h3 class="en">HomeBuild</h3>
+                <h3 class="vi">Xây Dựng Nhà Ở</h3>
+                <p class="en">Low-cost, comfortable shelter using efficient building systems with community service construction models and post-occupancy risk management support.</p>
+                <p class="vi">Nhà ở chi phí thấp, thoải mái sử dụng hệ thống xây dựng hiệu quả với mô hình xây dựng cộng đồng và hỗ trợ quản lý rủi ro sau khi vào ở.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon">🌾</div>
+                <h3 class="en">FoodSafe</h3>
+                <h3 class="vi">An Toàn Thực Phẩm</h3>
+                <p class="en">Community gardens and agricultural technologies that increase output, encourage better storage, avoid wastage, and allow small producers to market products effectively.</p>
+                <p class="vi">Vườn cộng đồng và công nghệ nông nghiệp tăng năng suất, khuyến khích lưu trữ tốt hơn, tránh lãng phí và cho phép nhà sản xuất nhỏ tiếp thị sản phẩm hiệu quả.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>
+                    <span class="en">A Vision Within Reach</span>
+                    <span class="vi">Tầm Nhìn Trong Tầm Tay</span>
+                </h2>
+                <p class="en">
+                    EcoVida Global believes humanity is at a tipping point where new, advanced small-scale systems can significantly relieve the challenges under-resourced populations face. Our objective is to raise quality of life by bringing advanced technologies that create new opportunities for economic, social, and personal development.
+                </p>
+                <p class="vi">
+                    EcoVida Global tin rằng nhân loại đang ở điểm ngoặt khi các hệ thống quy mô nhỏ tiên tiến mới có thể giảm đáng kể những thách thức mà các quần thể thiếu nguồn lực phải đối mặt. Mục tiêu của chúng tôi là nâng cao chất lượng cuộc sống bằng cách mang đến công nghệ tiên tiến tạo ra cơ hội mới cho phát triển kinh tế, xã hội và cá nhân.
+                </p>
+                <p class="en">
+                    We call our process of implementation and measured outcomes <strong>The EcoVida Ideal</strong> — a unique blend of innovative, frugal, and capacity-building approaches that serve the "bottom third" of the world's population across Asia and Africa.
+                </p>
+                <p class="vi">
+                    Chúng tôi gọi quá trình thực hiện và kết quả đo lường của mình là <strong>Lý Tưởng EcoVida</strong> — sự kết hợp độc đáo giữa các phương pháp đổi mới, tiết kiệm và xây dựng năng lực phục vụ "một phần ba dưới" dân số thế giới ở châu Á và châu Phi.
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">1.5B</span>
+                    <span class="stat-label en">People Served</span>
+                    <span class="stat-label vi">Người Được Phục Vụ</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label en">At Poverty Level</span>
+                    <span class="stat-label vi">Ở Mức Nghèo</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">€100M</span>
+                    <span class="stat-label en">Invested Capital</span>
+                    <span class="stat-label vi">Vốn Đầu Tư</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1,000+</span>
+                    <span class="stat-label en">Jobs Created</span>
+                    <span class="stat-label vi">Việc Làm Được Tạo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Detail Section -->
+    <section class="programs" id="education">
+        <div class="section-header">
+            <span class="section-tag en">Implementation</span>
+            <span class="section-tag vi">Thực Hiện</span>
+            <h2 class="section-title">
+                <span class="en">How We Deliver Change</span>
+                <span class="vi">Cách Chúng Tôi Tạo Ra Thay Đổi</span>
+            </h2>
+        </div>
+
+        <div class="programs-timeline">
+            <div class="program-item">
+                <div class="program-content">
+                    <div class="program-icon">🔬</div>
+                    <h3 class="en">AI-Powered Education</h3>
+                    <h3 class="vi">Giáo Dục Công Nghệ AI</h3>
+                    <p class="en">
+                        Our Education AI RCT Project uses randomized controlled trials to test and refine curriculum development. We establish localized servers, real-time performance tracking, and personalized AI tutoring with culturally-contextualized pedagogy.
+                    </p>
+                    <p class="vi">
+                        Dự án AI Giáo Dục của chúng tôi sử dụng thử nghiệm kiểm soát ngẫu nhiên để kiểm tra và cải thiện phát triển chương trình học. Chúng tôi thiết lập máy chủ địa phương, theo dõi hiệu suất thời gian thực và gia sư AI cá nhân hóa với phương pháp sư phạm theo văn hóa.
+                    </p>
+                    <div class="program-tags">
+                        <span class="tag">RLHF</span>
+                        <span class="tag">RAG</span>
+                        <span class="tag en">Localized AI</span>
+                        <span class="tag vi">AI Địa Phương</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="program-item">
+                <div class="program-content">
+                    <div class="program-icon">🏥</div>
+                    <h3 class="en">Preventative Healthcare</h3>
+                    <h3 class="vi">Chăm Sóc Sức Khỏe Phòng Ngừa</h3>
+                    <p class="en">
+                        HealthConnect establishes community care centers with nurse-centric models, telemedicine, DNA & Gene Bank capabilities, and AI-assisted diagnostics powered by NVIDIA partnerships. We focus on metabolic health panels and zero-intervention monitoring.
+                    </p>
+                    <p class="vi">
+                        HealthConnect thiết lập trung tâm chăm sóc cộng đồng với mô hình lấy y tá làm trung tâm, y tế từ xa, khả năng Ngân hàng DNA & Gen và chẩn đoán hỗ trợ AI được hỗ trợ bởi đối tác NVIDIA. Chúng tôi tập trung vào các xét nghiệm sức khỏe chuyển hóa và theo dõi không can thiệp.
+                    </p>
+                    <div class="program-tags">
+                        <span class="tag">Telemedicine</span>
+                        <span class="tag">AI Diagnostics</span>
+                        <span class="tag en">Gene Sequencing</span>
+                        <span class="tag vi">Giải Trình Tự Gen</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="program-item">
+                <div class="program-content">
+                    <div class="program-icon">🏗️</div>
+                    <h3 class="en">Rapid Deployment Infrastructure</h3>
+                    <h3 class="vi">Hạ Tầng Triển Khai Nhanh</h3>
+                    <p class="en">
+                        Fabric building designs stand up in one week with reduced costs. Our multi-use community centers combine clinic, school, tech hub, and distribution facilities with small-scale solar and wind energy systems.
+                    </p>
+                    <p class="vi">
+                        Thiết kế tòa nhà vải dựng lên trong một tuần với chi phí giảm. Trung tâm cộng đồng đa chức năng của chúng tôi kết hợp phòng khám, trường học, trung tâm công nghệ và cơ sở phân phối với hệ thống năng lượng mặt trời và gió quy mô nhỏ.
+                    </p>
+                    <div class="program-tags">
+                        <span class="tag en">Sustainable</span>
+                        <span class="tag vi">Bền Vững</span>
+                        <span class="tag en">Modular</span>
+                        <span class="tag vi">Mô-đun</span>
+                        <span class="tag">Solar/Wind</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="program-item">
+                <div class="program-content">
+                    <div class="program-icon">💰</div>
+                    <h3 class="en">People's Bank Fintech</h3>
+                    <h3 class="vi">Ngân Hàng Nhân Dân Fintech</h3>
+                    <p class="en">
+                        Micro-lending for home improvement and education, SME resource funding, combined insurance-annuity savings products, and high-tech AI tools to enable business success with lower interest rates and longer terms.
+                    </p>
+                    <p class="vi">
+                        Cho vay vi mô để cải thiện nhà ở và giáo dục, tài trợ nguồn lực cho doanh nghiệp vừa và nhỏ, sản phẩm tiết kiệm bảo hiểm niên kim kết hợp và công cụ AI công nghệ cao để tạo điều kiện thành công kinh doanh với lãi suất thấp hơn và thời hạn dài hơn.
+                    </p>
+                    <div class="program-tags">
+                        <span class="tag">Micro-lending</span>
+                        <span class="tag en">Cooperative</span>
+                        <span class="tag vi">Hợp Tác</span>
+                        <span class="tag">Digital Banking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2>
+                <span class="en">Let's Build Together</span>
+                <span class="vi">Cùng Nhau Xây Dựng</span>
+            </h2>
+            <p class="en" style="font-size: 20px; margin-bottom: 30px;">
+                Join us in securing a sustainable future for disadvantaged communities.
+            </p>
+            <p class="vi" style="font-size: 20px; margin-bottom: 30px;">
+                Tham gia cùng chúng tôi để đảm bảo tương lai bền vững cho các cộng đồng khó khăn.
+            </p>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span>
+                    <div>
+                        <strong class="en">Phone</strong>
+                        <strong class="vi">Điện Thoại</strong>
+                        <p>+1 651 314 9733</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <div>
+                        <strong class="en">Email</strong>
+                        <strong class="vi">Email</strong>
+                        <p>info@ecovidaglobal.org</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <div>
+                        <strong class="en">Global HQ</strong>
+                        <strong class="vi">Trụ Sở Toàn Cầu</strong>
+                        <p class="en">Serving Asia & Africa</p>
+                        <p class="vi">Phục vụ Châu Á & Châu Phi</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter">
+                <h3>
+                    <span class="en">Subscribe to Our Newsletter</span>
+                    <span class="vi">Đăng Ký Nhận Bản Tin</span>
+                </h3>
+                <p class="en" style="margin-bottom: 20px; opacity: 0.9;">
+                    Stay updated on our NextPath Program progress and impact stories.
+                </p>
+                <p class="vi" style="margin-bottom: 20px; opacity: 0.9;">
+                    Cập nhật tiến độ Chương trình NextPath và các câu chuyện tác động của chúng tôi.
+                </p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Email address" required>
+                    <button type="submit" class="en">Subscribe</button>
+                    <button type="submit" class="vi">Đăng Ký</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <ul class="footer-links">
+            <li><a href="#about" class="en">About Us</a><a href="#about" class="vi">Về Chúng Tôi</a></li>
+            <li><a href="#pillars" class="en">Programs</a><a href="#pillars" class="vi">Chương Trình</a></li>
+            <li><a href="#" class="en">Privacy Policy</a><a href="#" class="vi">Chính Sách Bảo Mật</a></li>
+            <li><a href="#contact" class="en">Contact</a><a href="#contact" class="vi">Liên Hệ</a></li>
+        </ul>
+        <p style="margin-bottom: 10px;">
+            <span class="en">© 2026 EcoVida Global. All rights reserved.</span>
+            <span class="vi">© 2026 EcoVida Global. Bảo lưu mọi quyền.</span>
+        </p>
+        <p style="font-size: 12px; opacity: 0.6;">
+            IDEAS • EVIDENCE • QUALITY • CHANGE
+        </p>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            document.body.classList.toggle('vietnamese', lang === 'vi');
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', 
+                    (lang === 'en' && btn.textContent === 'English') || 
+                    (lang === 'vi' && btn.textContent === 'Tiếng Việt')
+                );
+            });
+            localStorage.setItem('language', lang);
+        }
+
+        // Check for saved language preference
+        const savedLang = localStorage.getItem('language');
+        if (savedLang === 'vi') {
+            setLanguage('vi');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(245, 241, 232, 0.98)';
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.background = 'linear-gradient(to bottom, rgba(245,241,232,0.95), transparent)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
